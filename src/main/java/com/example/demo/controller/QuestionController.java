@@ -2,9 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.entity.Question;
 import com.example.demo.service.QuestionService;
-import org.apache.catalina.connector.Response;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,10 +31,13 @@ public class QuestionController {
         return questionService.addQuestionToDatabase(question);
     }
 
-    //TODO: delete mapping
+    //TODO: delete mapping-> done
     @DeleteMapping("deleteQuestionNo")
     public String deleteQuestionFromDatabase(@RequestBody Question question){
         questionService.deleteQuestionNo(question);
         return "SUCCESSFULLY DELETED THE QUESTION";
     }
+
+    //TODO : update questions
+
 }
